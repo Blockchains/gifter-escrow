@@ -113,7 +113,8 @@ impl<'info> Take<'info> {
          
          emit!(CompleteEvent{
             maker:self.maker.key(),
-            taker:self.taker.key()
+            taker:self.taker.key(),
+            escrow_id:self.gifter_escrow_state.escrow_id
         });
 
         // After all tokens are transferred, we should close the vault since there is no need to exist with empty data. To do that, we should also invoke the spl token program's close method. CPI is here
