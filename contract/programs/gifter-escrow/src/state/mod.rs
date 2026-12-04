@@ -27,7 +27,8 @@ impl Space for GifterEscrow {
 #[event]
 pub struct CompleteEvent{
     pub maker:Pubkey,
-    pub taker:Pubkey
+    pub taker:Pubkey,
+    pub escrow_id:u64
 }
 
 
