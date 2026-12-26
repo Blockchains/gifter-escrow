@@ -43,7 +43,7 @@ pub struct Take<'info>{
     pub taker_token_account_b:Box<InterfaceAccount<'info,TokenAccount>>, // Since maker will deposit to the escrow vault, we need that account
     #[account(
         mut,
-        close=taker,
+        close=maker,
         // Do not put to_le_bytes() in seeds = [] (dangling pointer, 0x10008) and do not
         // call create_program_address here (blows the 32KB heap, 0x300008010). Check the
         // PDA in the handler with owned locals.
